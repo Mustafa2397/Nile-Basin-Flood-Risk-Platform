@@ -1,0 +1,163 @@
+{
+  "model_version": "1.0.0",
+  "created_utc": "2026-07-06T22:09:40Z",
+  "random_seed": 42,
+  "regression": {
+    "IDF Random Forest": {
+      "MAE": 10.0733,
+      "MSE": 662.8895,
+      "RMSE": 25.7466,
+      "R2": 0.9634,
+      "InferMs": 172.058
+    },
+    "PMP Gradient Boosting": {
+      "MAE": 13.6921,
+      "MSE": 586.6948,
+      "RMSE": 24.2218,
+      "R2": 0.9903,
+      "InferMs": 3.948
+    }
+  },
+  "classification": {
+    "results": {
+      "Logistic Regression": {
+        "Accuracy": 0.836,
+        "Precision": 0.5571,
+        "Recall": 0.6851,
+        "F1": 0.5922,
+        "ROC_AUC": 0.9115,
+        "TrainAcc": 0.8284,
+        "InferMs": 0.204
+      },
+      "Decision Tree": {
+        "Accuracy": 0.795,
+        "Precision": 0.4775,
+        "Recall": 0.6554,
+        "F1": 0.5128,
+        "ROC_AUC": 0.8705,
+        "TrainAcc": 0.8101,
+        "InferMs": 0.328
+      },
+      "Random Forest": {
+        "Accuracy": 0.8839,
+        "Precision": 0.62,
+        "Recall": 0.6596,
+        "F1": 0.6244,
+        "ROC_AUC": 0.9217,
+        "TrainAcc": 0.931,
+        "InferMs": 48.142
+      }
+    },
+    "best": "Random Forest"
+  },
+  "forecasting": {
+    "Sequential Forecaster": {
+      "MAE": 2.7243,
+      "MSE": 56.6583,
+      "RMSE": 7.5272,
+      "R2": 0.1316
+    },
+    "methodology_note": "Retrained 2026-07-10: target changed to a genuine one-day-ahead forecast on the already-engineered lag/rolling features (previously a flattened 30-day window), and the train/validation split was fixed to a real chronological holdout on CONFIG.ts_cutoff_date (previously the last 15% of per-region sequence blocks concatenated in region order, which validated on held-out regions rather than held-out time). R2 improved from 0.0064 to 0.1316. Daily precipitation in this dataset is zero-inflated (~73% exact zeros) and weakly autocorrelated (lag-1 corr ~0.10), so a modest R2 is the realistic ceiling for a one-day-ahead model at this resolution."
+  },
+  "region_climatology": {
+    "83": {
+      "Tasmax_C": 36.059,
+      "Tasmin_C": 19.416,
+      "Tasmean_C": 27.738,
+      "Temp_Range_C": 16.643
+    },
+    "99": {
+      "Tasmax_C": 36.462,
+      "Tasmin_C": 21.142,
+      "Tasmean_C": 28.802,
+      "Temp_Range_C": 15.32
+    },
+    "703": {
+      "Tasmax_C": 30.391,
+      "Tasmin_C": 16.235,
+      "Tasmean_C": 23.313,
+      "Temp_Range_C": 14.157
+    },
+    "915": {
+      "Tasmax_C": 30.158,
+      "Tasmin_C": 18.299,
+      "Tasmean_C": 24.228,
+      "Temp_Range_C": 11.859
+    },
+    "1300": {
+      "Tasmax_C": 30.78,
+      "Tasmin_C": 18.441,
+      "Tasmean_C": 24.611,
+      "Temp_Range_C": 12.339
+    },
+    "1355": {
+      "Tasmax_C": 30.518,
+      "Tasmin_C": 19.047,
+      "Tasmean_C": 24.782,
+      "Temp_Range_C": 11.47
+    }
+  },
+  "regions": [
+    83,
+    99,
+    703,
+    915,
+    1300,
+    1355
+  ],
+  "scenarios": [
+    "hist",
+    "rcp4.5",
+    "rcp8.5"
+  ],
+  "models": [
+    "BCCR_WRF331NCC_NorESM1_M",
+    "SMHI_RCA4MOHC_HadGEM2"
+  ],
+  "feature_names": {
+    "idf": [
+      "log_Duration",
+      "log_ReturnPeriod",
+      "Scenario",
+      "Model",
+      "Region_ID"
+    ],
+    "pmp": [
+      "log_Duration",
+      "Scenario",
+      "Model",
+      "Region_ID"
+    ],
+    "classifier": [
+      "Precip_Lag1",
+      "Tasmean_Lag1",
+      "Tasmax_C",
+      "Tasmin_C",
+      "Temp_Range_C"
+    ],
+    "forecast": [
+      "Tasmax_C",
+      "Tasmin_C",
+      "Tasmean_C",
+      "Temp_Range_C",
+      "Precip_Lag1",
+      "Precip_Lag2",
+      "Precip_Lag3",
+      "Precip_3Days_Sum",
+      "Precip_RollMean7",
+      "Precip_RollMean30",
+      "Month_sin",
+      "Month_cos"
+    ]
+  },
+  "artifacts_present": {
+    "idf_regressor": true,
+    "pmp_regressor": true,
+    "flood_classifier": true,
+    "flood_scaler": true,
+    "forecast_xgb": true,
+    "forecast_preprocessor": true,
+    "lstm_checkpoint": false,
+    "metadata": false
+  }
+}
